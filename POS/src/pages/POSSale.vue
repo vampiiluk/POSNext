@@ -3,13 +3,10 @@
 		No height: 100vh here. The page fills whatever the host leaves it (see the
 		flex chain in index.css), so chrome above POS — Frappe's navbar, a demo
 		countdown banner — shortens the page instead of pushing its bottom off the
-		screen. padding-bottom keeps POSFooter's fixed strip from sitting on top of
-		the cart's Checkout button; the footer publishes its own height, so this
-		follows if it is ever restyled.
+		screen. No bottom padding is reserved because POSFooter is hidden.
 	-->
 	<div
 		class="flex flex-1 flex-col min-h-0 bg-gray-50 overflow-x-hidden"
-		style="padding-bottom: var(--pos-footer-h, 24px)"
 	>
 		<!-- Loading State -->
 		<LoadingSpinner v-if="uiStore.isLoading" />

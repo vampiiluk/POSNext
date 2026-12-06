@@ -43,8 +43,12 @@ import {
 } from "frappe-ui";
 
 import "./index.css";
+import { initTheme } from "./utils/theme";
 
 const log = logger.create("Main");
+
+// Dark/light theme: follow POS-local user preference, Frappe Desk, then OS.
+initTheme();
 
 // =============================================================================
 // PWA Service Worker Registration

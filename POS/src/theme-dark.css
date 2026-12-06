@@ -1,0 +1,216 @@
+/* POS Next dark theme. JS mirrors Frappe Desk `data-theme` / `data-theme-mode`,
+   OS `prefers-color-scheme`, and a POS-local user preference. */
+:root[data-theme="dark"],
+:root.pos-dark {
+	color-scheme: dark;
+
+	/* POS tokens */
+	--pos-ink: #e5e7eb;
+	--pos-ink-muted: #9ca3af;
+	--pos-surface: #111827;
+	--pos-panel: #0b1220;
+	--pos-line: #273244;
+	--pos-action: #3b82f6;
+	--pos-action-hover: #2563eb;
+	--pos-action-soft: rgba(59, 130, 246, 0.16);
+	--pos-saving: #34d399;
+	--pos-caution: #fbbf24;
+	--pos-danger: #f87171;
+	--pos-danger-hover: #ef4444;
+
+	/* frappe-ui/common surface + ink tokens used by bundled components */
+	--surface-base: #0b1220;
+	--surface-card: #111827;
+	--surface-modal: #111827;
+	--surface-white: #111827;
+	--surface-menu: #111827;
+	--surface-gray-1: #111827;
+	--surface-gray-2: #1f2937;
+	--surface-gray-3: #273244;
+	--surface-gray-4: #334155;
+	--fg-color: #e5e7eb;
+	--text-color: #e5e7eb;
+	--bg-color: #0b1220;
+	--border-color: #273244;
+	--ink-gray-9: #f3f4f6;
+	--ink-gray-8: #e5e7eb;
+	--ink-gray-7: #d1d5db;
+	--ink-gray-6: #9ca3af;
+	--ink-gray-5: #6b7280;
+	--outline-gray-1: #273244;
+	--outline-gray-2: #334155;
+	--outline-gray-3: #475569;
+}
+
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body,
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+	background-color: var(--pos-panel);
+	color: var(--pos-ink);
+	color-scheme: dark;
+}
+
+html[data-theme="dark"] #app {
+	background-color: var(--pos-panel);
+	color: var(--pos-ink);
+}
+
+/* Common Tailwind neutrals used throughout POSNext; keep actions/status colours. */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-gray-100,
+html[data-theme="dark"] .bg-gray-200,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-slate-200,
+html[data-theme="dark"] .bg-zinc-50,
+html[data-theme="dark"] .bg-zinc-100,
+html[data-theme="dark"] .bg-background,
+html[data-theme="dark"] .bg-surface,
+html[data-theme="dark"] .bg-pos-surface,
+html[data-theme="dark"] .bg-pos-panel {
+	background-color: var(--pos-surface) !important;
+}
+
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-pos-panel {
+	background-color: var(--pos-panel) !important;
+}
+
+html[data-theme="dark"] .text-black,
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-zinc-900,
+html[data-theme="dark"] .text-pos-ink {
+	color: var(--pos-ink) !important;
+}
+
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-pos-muted,
+html[data-theme="dark"] .text-pos-ink-muted {
+	color: var(--pos-ink-muted) !important;
+}
+
+html[data-theme="dark"] .border,
+html[data-theme="dark"] .border-t,
+html[data-theme="dark"] .border-b,
+html[data-theme="dark"] .border-l,
+html[data-theme="dark"] .border-r,
+html[data-theme="dark"] .border-x,
+html[data-theme="dark"] .border-y,
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-gray-300,
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-300,
+html[data-theme="dark"] .border-pos-line {
+	border-color: var(--pos-line) !important;
+}
+
+html[data-theme="dark"] .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="dark"] .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+	border-color: var(--pos-line) !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] [contenteditable="true"] {
+	background-color: var(--pos-surface) !important;
+	color: var(--pos-ink) !important;
+	border-color: var(--pos-line) !important;
+	color-scheme: dark;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+	color: var(--pos-ink-muted) !important;
+	opacity: 1;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+	outline-color: var(--pos-action) !important;
+	border-color: var(--pos-action) !important;
+}
+
+html[data-theme="dark"] table {
+	color: var(--pos-ink);
+	border-color: var(--pos-line);
+}
+
+html[data-theme="dark"] thead,
+html[data-theme="dark"] th,
+html[data-theme="dark"] tr,
+html[data-theme="dark"] td {
+	border-color: var(--pos-line) !important;
+}
+
+html[data-theme="dark"] thead,
+html[data-theme="dark"] th,
+html[data-theme="dark"] .table-header {
+	background-color: var(--pos-panel) !important;
+	color: var(--pos-ink) !important;
+}
+
+html[data-theme="dark"] tr:hover,
+html[data-theme="dark"] .hover\:bg-gray-50:hover,
+html[data-theme="dark"] .hover\:bg-gray-100:hover,
+html[data-theme="dark"] .hover\:bg-white:hover {
+	background-color: var(--pos-line) !important;
+}
+
+html[data-theme="dark"] .dialog-overlay,
+html[data-theme="dark"] [data-reka-dialog-overlay] {
+	background-color: rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-theme="dark"] .dialog-content,
+html[data-theme="dark"] [role="dialog"],
+html[data-theme="dark"] [data-reka-popper-content-wrapper],
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .select-content,
+html[data-theme="dark"] [data-reka-select-content],
+html[data-theme="dark"] [data-reka-popover-content],
+html[data-theme="dark"] .popover {
+	background-color: var(--pos-surface) !important;
+	color: var(--pos-ink) !important;
+	border-color: var(--pos-line) !important;
+	color-scheme: dark;
+}
+
+html[data-theme="dark"] img,
+html[data-theme="dark"] svg {
+	filter: none;
+}
+
+html[data-theme="dark"] .shadow,
+html[data-theme="dark"] .shadow-sm,
+html[data-theme="dark"] .shadow-md,
+html[data-theme="dark"] .shadow-lg {
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] hr {
+	border-color: var(--pos-line) !important;
+}
+
+/* Keep generated hard-coded white/near-white inline backgrounds readable. */
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background-color: #fff"],
+html[data-theme="dark"] [style*="background-color:#fff"],
+html[data-theme="dark"] [style*="background: white"],
+html[data-theme="dark"] [style*="background-color: white"] {
+	background-color: var(--pos-surface) !important;
+}

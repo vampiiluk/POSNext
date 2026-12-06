@@ -2,6 +2,7 @@ import frappeUIPreset from "frappe-ui/tailwind";
 
 export default {
 	presets: [frappeUIPreset],
+	darkMode: ["class", '[data-theme="dark"]'],
 	content: [
 		"./index.html",
 		"./src/**/*.{vue,js,ts,jsx,tsx}",

@@ -10,6 +10,10 @@ const THEME_MODE_KEYS = [
 
 const DESK_MODE_KEYS = ["data-theme-mode", "data-theme"];
 
+const POS_MODE_KEYS = THEME_MODE_KEYS.filter((key) => key !== "theme");
+
+
+
 const systemPrefersDark = () => {
 	try {
 		return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? false;
@@ -134,12 +138,37 @@ export const applyPosTheme = () => {
 
 export const setPosTheme = (mode) => {
 	const selected = normalizeMode(mode) ?? "automatic";
+	if (selected === "automatic") {
+		clearPosTheme();
+		return selected;
+	}
+
 	try {
 		window.localStorage.setItem("pos-theme", selected);
 	} catch {}
 	applyPosTheme();
 	window.dispatchEvent(new CustomEvent("pos-theme-changed", { detail: { mode: selected, theme: resolvePosTheme(selected) } }));
 	return selected;
+};
+
+export const clearPosTheme = () => {
+	// `automatic` means no POS override: use Frappe Desk's setting, then OS preference.
+	for (const key of POS_MODE_KEYS) {
+		try {
+			window.localStorage.removeItem(key);
+		} catch {}
+	}
+
+	const root = document.documentElement;
+	root.removeAttribute("data-theme-mode");
+	root.removeAttribute("data-theme");
+	applyPosTheme();
+	window.dispatchEvent(
+		new CustomEvent("pos-theme-changed", {
+			detail: { mode: getPosThemeMode(), theme: resolvePosTheme() },
+		})
+	);
+	return "automatic";
 };
 
 let mediaQuery = null;
@@ -174,7 +203,13 @@ export const initTheme = () => {
 		}
 	} catch {}
 
-	window.POSNext = { ...(window.POSNext || {}), setTheme: setPosTheme, applyTheme: applyPosTheme, themeMode: getPosThemeMode };
+	window.POSNext = {
+		...(window.POSNext || {}),
+		setTheme: setPosTheme,
+		clearTheme: clearPosTheme,
+		applyTheme: applyPosTheme,
+		themeMode: getPosThemeMode,
+	};
 };
 
 export const destroyTheme = () => {

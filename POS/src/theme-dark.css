@@ -214,3 +214,57 @@ html[data-theme="dark"] [style*="background: white"],
 html[data-theme="dark"] [style*="background-color: white"] {
 	background-color: var(--pos-surface) !important;
 }
+
+/* Buttons with explicit action backgrounds must not inherit Frappe's neutral button bg. */
+html[data-theme="dark"] .bg-blue-500,
+html[data-theme="dark"] .bg-blue-600,
+html[data-theme="dark"] .bg-blue-700,
+html[data-theme="dark"] .bg-pos-action,
+html[data-theme="dark"] .bg-pos-action-hover,
+html[data-theme="dark"] button.bg-blue-500,
+html[data-theme="dark"] button.bg-blue-600,
+html[data-theme="dark"] button.bg-blue-700 {
+	background-color: var(--pos-action) !important;
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] .bg-blue-500:hover,
+html[data-theme="dark"] .bg-blue-600:hover,
+html[data-theme="dark"] .bg-blue-700:hover,
+html[data-theme="dark"] .bg-pos-action-hover,
+html[data-theme="dark"] button.bg-blue-600:hover {
+	background-color: var(--pos-action-hover) !important;
+}
+
+html[data-theme="dark"] .hover\:bg-blue-700:hover,
+html[data-theme="dark"] .hover\:bg-blue-600:hover {
+	background-color: var(--pos-action-hover) !important;
+}
+
+html[data-theme="dark"] .border-gray-400,
+html[data-theme="dark"] .border-slate-400,
+html[data-theme="dark"] .border-zinc-400 {
+	border-color: var(--pos-line) !important;
+}
+
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .form-textarea {
+	background-color: var(--pos-surface) !important;
+	color: var(--pos-ink) !important;
+	border-color: var(--pos-line) !important;
+}
+
+html[data-theme="dark"] .focus\:ring-offset-2:focus,
+html[data-theme="dark"] .focus\:ring-offset-white:focus {
+	--tw-ring-offset-color: var(--pos-panel);
+}
+
+/* Generic Frappe `button` reset must not erase explicit light controls. */
+html[data-theme="dark"] button[class*="bg-white"],
+html[data-theme="dark"] button[class*="bg-gray-50"],
+html[data-theme="dark"] button[class*="bg-gray-100"] {
+	background-color: var(--pos-surface) !important;
+	color: var(--pos-ink) !important;
+}

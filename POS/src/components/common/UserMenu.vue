@@ -56,6 +56,27 @@
 			<!-- Additional Actions -->
 			<slot name="additional-actions"></slot>
 
+			<!-- Theme -->
+			<div class="px-4 py-3 border-t border-gray-100" @click.stop>
+				<p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+					{{ __("Theme") }}
+				</p>
+				<div class="grid grid-cols-3 gap-1" role="group" :aria-label="__('Theme')">
+					<button
+						v-for="option in themeOptions"
+						:key="option.value"
+						type="button"
+						@click.stop="setTheme(option.value)"
+						class="px-2 py-2 rounded-lg text-xs font-medium transition-colors text-gray-600 hover:bg-gray-100"
+						:class="isThemeActive(option.value) ? 'bg-pos-action-soft text-pos-action' : ''"
+						:aria-pressed="isThemeActive(option.value)"
+						:title="__(option.label)"
+					>
+						{{ __(option.label) }}
+					</button>
+				</div>
+			</div>
+
 			<!-- Language Switcher - Mobile Only -->
 			<div class="md:hidden">
 				<hr class="my-2 border-gray-100" />
@@ -161,6 +182,7 @@
 <script setup>
 import { computed, h, onMounted, onUnmounted, ref, watch } from "vue";
 import { useLocale } from "@/composables/useLocale";
+import { clearPosTheme, getPosThemeMode, setPosTheme } from "@/utils/theme";
 
 // Avatar Sub-component
 const Avatar = (props) => {
@@ -185,6 +207,28 @@ const Avatar = (props) => {
 };
 
 const { locale, supportedLocales, changeLocale } = useLocale();
+
+const themeOptions = [
+	{ value: "light", label: "Light" },
+	{ value: "dark", label: "Dark" },
+	{ value: "automatic", label: "Automatic" },
+];
+
+const themeMode = ref(getPosThemeMode());
+
+function syncTheme() {
+	themeMode.value = getPosThemeMode();
+}
+
+function setTheme(mode) {
+	if (mode === "automatic") clearPosTheme();
+	else setPosTheme(mode);
+	syncTheme();
+}
+
+function isThemeActive(mode) {
+	return themeMode.value === mode;
+}
 
 const props = defineProps({
 	userName: {
@@ -258,9 +302,18 @@ function handleClickOutside(event) {
 
 onMounted(() => {
 	document.addEventListener("click", handleClickOutside);
+	window.addEventListener("pos-theme-changed", syncTheme);
+	window.addEventListener("frappe:theme-changed", syncTheme);
+	window.addEventListener("frappe:desk-theme-changed", syncTheme);
+	window.addEventListener("storage", syncTheme);
+	syncTheme();
 });
 
 onUnmounted(() => {
 	document.removeEventListener("click", handleClickOutside);
+	window.removeEventListener("pos-theme-changed", syncTheme);
+	window.removeEventListener("frappe:theme-changed", syncTheme);
+	window.removeEventListener("frappe:desk-theme-changed", syncTheme);
+	window.removeEventListener("storage", syncTheme);
 });
 </script>
